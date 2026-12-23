@@ -35,6 +35,20 @@
         </label>
       </div>
 
+      <!-- Top Right Auth & Admin Controls -->
+      <div class="top_auth_bar">
+        <span id="userBadge" class="user_badge" style="display: none;"></span>
+        <button id="openAdminBtn" class="auth_nav_btn admin_btn" style="display: none;">
+          <i class="fa-solid fa-sliders"></i> Admin Panel
+        </button>
+        <button id="openAuthBtn" class="auth_nav_btn">
+          <i class="fa-solid fa-user"></i> Login / Sign Up
+        </button>
+        <button id="logoutBtn" class="auth_nav_btn logout_btn" style="display: none;">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </div>
+
       <!-- Sidebar Section -->
       <div class="sidebar_menu">
         <div class="logo">
@@ -52,31 +66,23 @@
           <ul>
             <li>
               <i class="fa-solid fa-image"></i>
-              <a href="#gallery">Gallery</a>
+              <a href="#gallery" class="nav_link">Gallery</a>
             </li>
             <li>
-              <i class="fa-solid fa-arrow-up-right-from-square"></i>
-              <a href="#shortcuts">Shortcuts</a>
-            </li>
-            <li>
-              <i class="fa-solid fa-photo-film"></i>
-              <a href="#exhibits">Exhibits</a>
-            </li>
-            <li>
-              <i class="fa-solid fa-calendar-days"></i>
-              <a href="#events">Events</a>
-            </li>
-            <li>
-              <i class="fa-solid fa-store"></i>
-              <a href="#store">Store</a>
+              <i class="fa-solid fa-camera"></i>
+              <a href="#services" class="nav_link">Services</a>
             </li>
             <li>
               <i class="fa-solid fa-phone"></i>
-              <a href="#contact">Contact</a>
+              <a href="#contact" class="nav_link">Contact</a>
             </li>
-            <li>
-              <i class="fa-regular fa-comments"></i>
-              <a href="#feedback">Feedback</a>
+            <li id="sidebarAdminItem" style="display: none;">
+              <i class="fa-solid fa-lock"></i>
+              <a href="#adminSection" class="nav_link" id="sidebarAdminLink">Admin Panel</a>
+            </li>
+            <li id="sidebarAuthItem">
+              <i class="fa-solid fa-right-to-bracket"></i>
+              <a href="#" id="sidebarAuthLink">Login / Sign Up</a>
             </li>
           </ul>
         </div>
@@ -96,181 +102,776 @@
       </div>
     </div>
 
-    <!-- Gallery Section (Sahi Jagah: Sidebar Aur Hero Section Ke Baad) -->
-    <section id="gallery" class="gallery_section">
-      <h2 class="section_title">Photo Gallery</h2>
-      <p class="section_subtitle">Explore Our Recent Clicks & Edits</p>
-
-      <div class="gallery_grid">
-        <div class="gallery_item">
-          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="Wedding Shoot">
-          <div class="overlay">
-            <h3>Wedding Moments</h3>
-            <p>Candid & Cinematic</p>
-          </div>
+    <!-- Admin Panel Section (Visible only to Admin) -->
+    <section id="adminSection" class="admin_section" style="display: none;">
+      <div class="admin_header">
+        <div>
+          <h2 class="section_title">Admin Gallery Manager</h2>
+          <p class="section_subtitle">Upload, Edit, or Delete Photos — Users Can View Anytime & Download After Login</p>
         </div>
+        <button id="resetGalleryBtn" class="btn_secondary">
+          <i class="fa-solid fa-rotate-left"></i> Reset Default Photos
+        </button>
+      </div>
 
-        <div class="gallery_item">
-          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Portrait Photography">
-          <div class="overlay">
-            <h3>Portrait Shoot</h3>
-            <p>Studio & Outdoor</p>
-          </div>
-        </div>
+      <div class="admin_container">
+        <!-- Add / Edit Photo Form -->
+        <form id="adminPhotoForm" class="admin_form">
+          <h3 id="adminFormHeading">Upload New Photo</h3>
+          <input type="hidden" id="editPhotoId" />
 
-        <div class="gallery_item">
-          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" alt="Pre-Wedding Shoot">
-          <div class="overlay">
-            <h3>Pre-Wedding</h3>
-            <p>Romantic Stories</p>
-          </div>
-        </div>
+          <label>Photo Title</label>
+          <input type="text" id="photoTitle" placeholder="e.g., Royal Wedding Shoot" required />
 
-        <div class="gallery_item">
-          <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=600&q=80" alt="Event Coverage">
-          <div class="overlay">
-            <h3>Event Coverage</h3>
-            <p>Celebrations & Parties</p>
-          </div>
-        </div>
+          <label>Subtitle / Category</label>
+          <input type="text" id="photoSubtitle" placeholder="e.g., Candid & Cinematic" required />
 
-        <div class="gallery_item">
-          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80" alt="Creative Editing">
-          <div class="overlay">
-            <h3>Photo Editing</h3>
-            <p>Retouching & Color Grading</p>
-          </div>
-        </div>
+          <label>Upload Image from Device (Recommended)</label>
+          <input type="file" id="photoFile" accept="image/*" />
 
-        <div class="gallery_item">
-          <img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=600&q=80" alt="Nature Shoot">
-          <div class="overlay">
-            <h3>Aesthetic Visuals</h3>
-            <p>Cinematic Frames</p>
+          <label>OR Paste Online Image URL</label>
+          <input type="url" id="photoUrl" placeholder="https://images.unsplash.com/..." />
+
+          <div class="admin_form_actions">
+            <button type="submit" class="btn_submit" id="savePhotoBtn">Publish to Gallery</button>
+            <button type="button" class="btn_cancel" id="cancelEditBtn" style="display: none;">Cancel</button>
           </div>
+        </form>
+
+        <!-- Current Gallery Items List for Management -->
+        <div class="admin_list_box">
+          <h3>Published Photos (<span id="photoCount">0</span>)</h3>
+          <div id="adminPhotoList" class="admin_photo_list"></div>
         </div>
       </div>
     </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery_section">
+      <h2 class="section_title">Photo Gallery</h2>
+      <p class="section_subtitle">Click any category to view more photos & download high-res copies</p>
+
+      <!-- Dynamic Gallery Grid -->
+      <div class="gallery_grid" id="galleryGrid"></div>
+    </section>
+
     <!-- Services & Packages Section -->
-<section id="services" class="services_section">
-  <h2 class="section_title">Our Services & Packages</h2>
-  <p class="section_subtitle">Professional Photography & Editing Solutions Tailored for You</p>
+    <section id="services" class="services_section">
+      <h2 class="section_title">Our Services & Packages</h2>
+      <p class="section_subtitle">Professional Photography & Editing Solutions Tailored for You</p>
 
-  <div class="services_grid">
-    <!-- Card 1 -->
-    <div class="service_card">
-      <div class="card_icon">
-        <i class="fa-solid fa-heart"></i>
+      <div class="services_grid">
+        <!-- Card 1 -->
+        <div class="service_card">
+          <div class="card_icon">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+          <h3>Wedding & Pre-Wedding</h3>
+          <p>Cinematic pre-wedding shoots, candid wedding photography, and traditional event coverage.</p>
+          <ul class="service_features">
+            <li><i class="fa-solid fa-check"></i> Full Day Coverage</li>
+            <li><i class="fa-solid fa-check"></i> Cinematic Video Album</li>
+            <li><i class="fa-solid fa-check"></i> High-Res Retouched Photos</li>
+          </ul>
+          <a href="#contact" class="btn_card">Book Shoot</a>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="service_card highlight">
+          <div class="popular_tag">Popular</div>
+          <div class="card_icon">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <h3>Portrait & Fashion</h3>
+          <p>Outdoor & studio portrait sessions, portfolio shoots, and high-fashion aesthetic looks.</p>
+          <ul class="service_features">
+            <li><i class="fa-solid fa-check"></i> Multiple Costume Changes</li>
+            <li><i class="fa-solid fa-check"></i> Studio & Outdoor Options</li>
+            <li><i class="fa-solid fa-check"></i> Color Graded Digital Copies</li>
+          </ul>
+          <a href="#contact" class="btn_card">Book Shoot</a>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="service_card">
+          <div class="card_icon">
+            <i class="fa-solid fa-glass-water"></i>
+          </div>
+          <h3>Event Coverage</h3>
+          <p>Birthdays, anniversaries, corporate functions, and private party shoots with full vibe capture.</p>
+          <ul class="service_features">
+            <li><i class="fa-solid fa-check"></i> Flexible Hourly Packages</li>
+            <li><i class="fa-solid fa-check"></i> Candid Moments Focus</li>
+            <li><i class="fa-solid fa-check"></i> Quick Delivery of Highlights</li>
+          </ul>
+          <a href="#contact" class="btn_card">Book Shoot</a>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="service_card">
+          <div class="card_icon">
+            <i class="fa-solid fa-sliders"></i>
+          </div>
+          <h3>Editing & Color Grading</h3>
+          <p>Professional photo retouching, skin smoothing, background removal, and aesthetic color presets.</p>
+          <ul class="service_features">
+            <li><i class="fa-solid fa-check"></i> High-End Photo Retouching</li>
+            <li><i class="fa-solid fa-check"></i> Custom Mood & Tone Colors</li>
+            <li><i class="fa-solid fa-check"></i> Fast Delivery Output</li>
+          </ul>
+          <a href="#contact" class="btn_card">Get Quote</a>
+        </div>
       </div>
-      <h3>Wedding & Pre-Wedding</h3>
-      <p>Cinematic pre-wedding shoots, candid wedding photography, and traditional event coverage.</p>
-      <ul class="service_features">
-        <li><i class="fa-solid fa-check"></i> Full Day Coverage</li>
-        <li><i class="fa-solid fa-check"></i> Cinematic Video Album</li>
-        <li><i class="fa-solid fa-check"></i> High-Res Retouched Photos</li>
-      </ul>
-      <a href="#contact" class="btn_card">Book Shoot</a>
+    </section>
+
+    <!-- Contact & Booking Section -->
+    <section id="contact" class="contact_section">
+      <h2 class="section_title">Contact & Booking</h2>
+      <p class="section_subtitle">Get in Touch to Book Your Photography Session</p>
+
+      <div class="contact_container">
+        <!-- Contact Info Box -->
+        <div class="contact_info">
+          <h3>Let's Create Something Amazing Together</h3>
+          <p>Have a question or want to book a shoot? Reach out to us directly or fill out the inquiry form.</p>
+          
+          <div class="info_item">
+            <i class="fa-solid fa-phone"></i>
+            <span>+91 9278280044</span>
+          </div>
+          <div class="info_item">
+            <i class="fa-solid fa-envelope"></i>
+            <a href="mailto:suryanshphotography1@gmail.com" style="color: #ddd; text-decoration: none;">suryanshphotography1@gmail.com</a>
+          </div>
+          <div class="info_item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Lucknow, Uttar Pradesh, India</span>
+          </div>
+        </div>
+
+        <!-- Booking Form -->
+        <form class="contact_form" id="bookingForm">
+          <div class="input_group">
+            <input type="text" id="bookingName" placeholder="Your Name" required />
+            <input type="tel" id="bookingPhone" placeholder="Phone Number" required />
+          </div>
+          <div class="input_group">
+            <select id="bookingService" required>
+              <option value="" disabled selected>Select Service Needed</option>
+              <option value="wedding">Wedding & Pre-Wedding</option>
+              <option value="portrait">Portrait & Fashion</option>
+              <option value="event">Event Coverage</option>
+              <option value="editing">Photo Editing / Retouching</option>
+            </select>
+            <input type="date" id="bookingDate" required />
+          </div>
+          <textarea id="bookingNotes" rows="5" placeholder="Tell us more about your requirements..." required></textarea>
+          <button type="submit" class="btn_submit">Send Inquiry</button>
+          <p id="bookingStatus" class="status_msg"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Auth Modal (Login & Signup) -->
+    <div id="authModal" class="modal_overlay" style="display: none;">
+      <div class="auth_modal">
+        <button class="modal_close" id="closeAuthModal">&times;</button>
+
+        <div class="auth_tabs">
+          <button class="auth_tab active" id="loginTabBtn">Login</button>
+          <button class="auth_tab" id="signupTabBtn">Sign Up</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="auth_form">
+          <h3>Welcome Back</h3>
+          <input type="email" id="loginEmail" placeholder="Email Address" required />
+          <input type="password" id="loginPassword" placeholder="Password" required />
+          <button type="submit" class="btn_submit">Login</button>
+          <p class="demo_hint">
+            <strong>Admin Login:</strong> suryanshphotography1@gmail.com / admin123
+          </p>
+        </form>
+
+        <!-- Signup Form -->
+        <form id="signupForm" class="auth_form" style="display: none;">
+          <h3>Create Account</h3>
+          <input type="text" id="signupName" placeholder="Full Name" required />
+          <input type="email" id="signupEmail" placeholder="Email Address" required />
+          <input type="password" id="signupPassword" placeholder="Create Password (min 6 chars)" minlength="6" required />
+          <button type="submit" class="btn_submit">Create Account</button>
+        </form>
+
+        <p id="authMessage" class="auth_message"></p>
+      </div>
     </div>
 
-    <!-- Card 2 -->
-    <div class="service_card highlight">
-      <div class="popular_tag">Popular</div>
-      <div class="card_icon">
-        <i class="fa-solid fa-user"></i>
-      </div>
-      <h3>Portrait & Fashion</h3>
-      <p>Outdoor & studio portrait sessions, portfolio shoots, and high-fashion aesthetic looks.</p>
-      <ul class="service_features">
-        <li><i class="fa-solid fa-check"></i> Multiple Costume Changes</li>
-        <li><i class="fa-solid fa-check"></i> Studio & Outdoor Options</li>
-        <li><i class="fa-solid fa-check"></i> Color Graded Digital Copies</li>
-      </ul>
-      <a href="#contact" class="btn_card">Book Shoot</a>
-    </div>
-
-    <!-- Card 3 -->
-    <div class="service_card">
-      <div class="card_icon">
-        <i class="fa-solid fa-glass-water"></i>
-      </div>
-      <h3>Event Coverage</h3>
-      <p>Birthdays, anniversaries, corporate functions, and private party shoots with full vibe capture.</p>
-      <ul class="service_features">
-        <li><i class="fa-solid fa-check"></i> Flexible Hourly Packages</li>
-        <li><i class="fa-solid fa-check"></i> Candid Moments Focus</li>
-        <li><i class="fa-solid fa-check"></i> Quick Delivery of Highlights</li>
-      </ul>
-      <a href="#contact" class="btn_card">Book Shoot</a>
-    </div>
-
-    <!-- Card 4 -->
-    <div class="service_card">
-      <div class="card_icon">
-        <i class="fa-solid fa-sliders"></i>
-      </div>
-      <h3>Editing & Color Grading</h3>
-      <p>Professional photo retouching, skin smoothing, background removal, and aesthetic color presets.</p>
-      <ul class="service_features">
-        <li><i class="fa-solid fa-check"></i> High-End Photo Retouching</li>
-        <li><i class="fa-solid fa-check"></i> Custom Mood & Tone Colors</li>
-        <li><i class="fa-solid fa-check"></i> Fast Delivery Output</li>
-      </ul>
-      <a href="#contact" class="btn_card">Get Quote</a>
-    </div>
-  </div>
-</section>
-<!-- Contact & Booking Section -->
-<section id="contact" class="contact_section">
-  <h2 class="section_title">Contact & Booking</h2>
-  <p class="section_subtitle">Get in Touch to Book Your Photography Session</p>
-
-  <div class="contact_container">
-    <!-- Contact Info Box -->
-    <div class="contact_info">
-      <h3>Let's Create Something Amazing Together</h3>
-      <p>Have a question or want to book a shoot? Reach out to us directly or fill out the inquiry form.</p>
-      
-      <div class="info_item">
-        <i class="fa-solid fa-phone"></i>
-        <span>+91 9278280044</span>
-      </div>
-      <div class="info_item">
-        <i class="fa-solid fa-envelope"></i>
-        <span>contact@suryanshphotography.com</span>
-      </div>
-      <div class="info_item">
-        <i class="fa-solid fa-location-dot"></i>
-        <span>Lucknow, Uttar Pradesh, India</span>
+    <!-- Category Album Modal (Multiple Photos + Download) -->
+    <div id="albumModal" class="album_modal">
+      <div class="album_modal_content">
+        <div class="album_modal_header">
+          <h2 id="albumTitle">Category Photos</h2>
+          <span class="album_close_btn" onclick="closeAlbumModal()">&times;</span>
+        </div>
+        <div id="albumGrid" class="album_grid">
+          <!-- JavaScript se yahan photos automatically load hongi -->
+        </div>
       </div>
     </div>
 
-    <!-- Booking Form -->
-    <form class="contact_form" action="#" method="POST">
-      <div class="input_group">
-        <input type="text" placeholder="Your Name" required />
-        <input type="tel" placeholder="Phone Number" required />
-      </div>
-      <div class="input_group">
-        <select required>
-          <option value="" disabled selected>Select Service Needed</option>
-          <option value="wedding">Wedding & Pre-Wedding</option>
-          <option value="portrait">Portrait & Fashion</option>
-          <option value="event">Event Coverage</option>
-          <option value="editing">Photo Editing / Retouching</option>
-        </select>
-        <input type="date" required />
-      </div>
-      <textarea rows="5" placeholder="Tell us more about your requirements..." required></textarea>
-      <button type="submit" class="btn_submit">Send Inquiry</button>
-    </form>
-  </div>
-</section>
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/9278280044?text=Hi%20Suryansh%20Photography,%20I%20want%20to%20inquire%20about%20a%20shoot." class="whatsapp_float" target="_blank">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
 
-<!-- Floating WhatsApp Button -->
-<a href="https://wa.me/9278280044?text=Hi%20Suryansh%20Photography,%20I%20want%20to%20inquire%20about%20a%20shoot." class="whatsapp_float" target="_blank">
-  <i class="fa-brands fa-whatsapp"></i>
-</a>
+    <!-- Application Logic -->
+    <script>
+      const ADMIN_EMAIL = "suryanshphotography1@gmail.com";
+      const ADMIN_PASS = "admin123";
+
+      // Default Gallery Data
+      const DEFAULT_GALLERY = [
+        {
+          id: "1",
+          title: "Wedding Moments",
+          subtitle: "Candid & Cinematic",
+          image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85"
+        },
+        {
+          id: "2",
+          title: "Portrait Shoot",
+          subtitle: "Studio & Outdoor",
+          image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=85"
+        },
+        {
+          id: "3",
+          title: "Pre-Wedding",
+          subtitle: "Romantic Stories",
+          image: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=85"
+        },
+        {
+          id: "4",
+          title: "Event Coverage",
+          subtitle: "Celebrations & Parties",
+          image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1000&q=85"
+        },
+        {
+          id: "5",
+          title: "Photo Editing",
+          subtitle: "Retouching & Color Grading",
+          image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1000&q=85"
+        },
+        {
+          id: "6",
+          title: "Aesthetic Visuals",
+          subtitle: "Cinematic Frames",
+          image: "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=1000&q=85"
+        }
+      ];
+
+      // Storage Helpers
+      function getGalleryItems() {
+        const stored = localStorage.getItem("sp_gallery");
+        if (!stored) {
+          localStorage.setItem("sp_gallery", JSON.stringify(DEFAULT_GALLERY));
+          return DEFAULT_GALLERY;
+        }
+        return JSON.parse(stored);
+      }
+
+      function saveGalleryItems(items) {
+        try {
+          localStorage.setItem("sp_gallery", JSON.stringify(items));
+          renderGallery();
+          renderAdminList();
+          return true;
+        } catch (err) {
+          alert("Browser storage full! Please delete some old uploaded photos or use smaller image files.");
+          return false;
+        }
+      }
+
+      function getUsers() {
+        const users = JSON.parse(localStorage.getItem("sp_users") || "[]");
+        if (!users.some((u) => u.email === ADMIN_EMAIL)) {
+          users.push({
+            name: "Suryansh (Admin)",
+            email: ADMIN_EMAIL,
+            password: ADMIN_PASS,
+            role: "admin"
+          });
+          localStorage.setItem("sp_users", JSON.stringify(users));
+        }
+        return users;
+      }
+
+      function getCurrentUser() {
+        return JSON.parse(localStorage.getItem("sp_current_user") || "null");
+      }
+
+      // Compress uploaded image before saving to localStorage
+      function compressImageFile(file, callback) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const img = new Image();
+          img.onload = function () {
+            const canvas = document.createElement("canvas");
+            const maxDim = 1280;
+            let width = img.width;
+            let height = img.height;
+
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            callback(canvas.toDataURL("image/jpeg", 0.82));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // Render Public Gallery with Click-to-Open Album & Download Button (Step 4)
+      function renderGallery() {
+        const grid = document.getElementById("galleryGrid");
+        const items = getGalleryItems();
+        const user = getCurrentUser();
+
+        grid.innerHTML = items
+          .map(
+            (item) => `
+            <div class="gallery_item" onclick="openAlbumModal('${item.title.replace(/'/g, "\\'")}')" style="cursor: pointer;">
+              <img src="${item.image}" alt="${item.title}" loading="lazy">
+              <div class="overlay">
+                <div class="overlay_row">
+                  <div>
+                    <h3>${item.title}</h3>
+                    <p>${item.subtitle}</p>
+                  </div>
+                  <button class="btn_download" onclick="event.stopPropagation(); handleDownload('${item.id}')" title="${user ? 'Download Photo' : 'Login to Download'}">
+                    <i class="fa-solid ${user ? 'fa-download' : 'fa-lock'}"></i>
+                    <span>${user ? 'Download' : 'Login to Download'}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      // Download Photo Handler (Requires Logged-in Account)
+      window.handleDownload = async function (id) {
+        const user = getCurrentUser();
+        if (!user) {
+          openModal("login", "Please login or create a free account to download photos.");
+          return;
+        }
+
+        const item = getGalleryItems().find((i) => i.id === id);
+        if (!item) return;
+
+        const safeName = item.title.replace(/[^a-z0-9]/gi, "_").toLowerCase() || "suryansh_photo";
+
+        try {
+          if (item.image.startsWith("data:")) {
+            const link = document.createElement("a");
+            link.href = item.image;
+            link.download = `${safeName}.jpg`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+          } else {
+            const response = await fetch(item.image);
+            const blob = await response.blob();
+            const blobUrl = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = blobUrl;
+            link.download = `${safeName}.jpg`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(blobUrl);
+          }
+        } catch (error) {
+          window.open(item.image, "_blank");
+        }
+      };
+
+      // Render Admin List
+      function renderAdminList() {
+        const list = document.getElementById("adminPhotoList");
+        const count = document.getElementById("photoCount");
+        const items = getGalleryItems();
+        count.textContent = items.length;
+
+        list.innerHTML = items
+          .map(
+            (item) => `
+            <div class="admin_photo_card">
+              <img src="${item.image}" alt="${item.title}">
+              <div class="admin_photo_info">
+                <h4>${item.title}</h4>
+                <p>${item.subtitle}</p>
+              </div>
+              <div class="admin_photo_actions">
+                <button class="btn_icon edit" onclick="editPhoto('${item.id}')" title="Edit">
+                  <i class="fa-solid fa-pen"></i>
+                </button>
+                <button class="btn_icon delete" onclick="deletePhoto('${item.id}')" title="Delete">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      // Auth UI Sync
+      function updateAuthUI() {
+        const user = getCurrentUser();
+        const userBadge = document.getElementById("userBadge");
+        const openAuthBtn = document.getElementById("openAuthBtn");
+        const logoutBtn = document.getElementById("logoutBtn");
+        const openAdminBtn = document.getElementById("openAdminBtn");
+        const adminSection = document.getElementById("adminSection");
+        const sidebarAdminItem = document.getElementById("sidebarAdminItem");
+        const sidebarAuthItem = document.getElementById("sidebarAuthItem");
+        const bookingName = document.getElementById("bookingName");
+
+        if (user) {
+          userBadge.style.display = "inline-flex";
+          userBadge.innerHTML = `<i class="fa-solid fa-circle-user"></i> ${user.name}`;
+          openAuthBtn.style.display = "none";
+          logoutBtn.style.display = "inline-flex";
+          sidebarAuthItem.style.display = "none";
+
+          if (bookingName && !bookingName.value) {
+            bookingName.value = user.name;
+          }
+
+          if (user.role === "admin") {
+            openAdminBtn.style.display = "inline-flex";
+            adminSection.style.display = "block";
+            sidebarAdminItem.style.display = "block";
+          } else {
+            openAdminBtn.style.display = "none";
+            adminSection.style.display = "none";
+            sidebarAdminItem.style.display = "none";
+          }
+        } else {
+          userBadge.style.display = "none";
+          openAuthBtn.style.display = "inline-flex";
+          logoutBtn.style.display = "none";
+          openAdminBtn.style.display = "none";
+          adminSection.style.display = "none";
+          sidebarAdminItem.style.display = "none";
+          sidebarAuthItem.style.display = "block";
+        }
+
+        renderGallery();
+      }
+
+      // Modal Controls
+      const authModal = document.getElementById("authModal");
+      const loginTabBtn = document.getElementById("loginTabBtn");
+      const signupTabBtn = document.getElementById("signupTabBtn");
+      const loginForm = document.getElementById("loginForm");
+      const signupForm = document.getElementById("signupForm");
+      const authMessage = document.getElementById("authMessage");
+
+      function openModal(tab = "login", notice = "") {
+        authModal.style.display = "flex";
+        authMessage.style.color = "#6ecba0";
+        authMessage.textContent = notice;
+        if (tab === "login") {
+          loginTabBtn.classList.add("active");
+          signupTabBtn.classList.remove("active");
+          loginForm.style.display = "flex";
+          signupForm.style.display = "none";
+        } else {
+          signupTabBtn.classList.add("active");
+          loginTabBtn.classList.remove("active");
+          signupForm.style.display = "flex";
+          loginForm.style.display = "none";
+        }
+      }
+
+      document.getElementById("openAuthBtn").addEventListener("click", () => openModal("login"));
+      document.getElementById("sidebarAuthLink").addEventListener("click", (e) => {
+        e.preventDefault();
+        document.getElementById("check").checked = false;
+        openModal("login");
+      });
+      document.getElementById("closeAuthModal").addEventListener("click", () => {
+        authModal.style.display = "none";
+      });
+      loginTabBtn.addEventListener("click", () => openModal("login"));
+      signupTabBtn.addEventListener("click", () => openModal("signup"));
+
+      // Handle Signup
+      signupForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("signupName").value.trim();
+        const email = document.getElementById("signupEmail").value.trim().toLowerCase();
+        const password = document.getElementById("signupPassword").value;
+
+        const users = getUsers();
+        if (users.some((u) => u.email === email)) {
+          authMessage.style.color = "#ff6b6b";
+          authMessage.textContent = "Email already registered! Please login.";
+          return;
+        }
+
+        const newUser = { name, email, password, role: "user" };
+        users.push(newUser);
+        localStorage.setItem("sp_users", JSON.stringify(users));
+        localStorage.setItem("sp_current_user", JSON.stringify(newUser));
+
+        signupForm.reset();
+        authModal.style.display = "none";
+        updateAuthUI();
+      });
+
+      // Handle Login
+      loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+        const password = document.getElementById("loginPassword").value;
+
+        const users = getUsers();
+        const matched = users.find((u) => u.email === email && u.password === password);
+
+        if (!matched) {
+          authMessage.style.color = "#ff6b6b";
+          authMessage.textContent = "Invalid email or password.";
+          return;
+        }
+
+        localStorage.setItem("sp_current_user", JSON.stringify(matched));
+        loginForm.reset();
+        authModal.style.display = "none";
+        updateAuthUI();
+      });
+
+      // Handle Logout
+      document.getElementById("logoutBtn").addEventListener("click", () => {
+        localStorage.removeItem("sp_current_user");
+        updateAuthUI();
+      });
+
+      // Scroll to Admin Panel
+      document.getElementById("openAdminBtn").addEventListener("click", () => {
+        document.getElementById("adminSection").scrollIntoView({ behavior: "smooth" });
+      });
+
+      // Admin Photo CRUD
+      const adminPhotoForm = document.getElementById("adminPhotoForm");
+      const editPhotoId = document.getElementById("editPhotoId");
+      const photoTitle = document.getElementById("photoTitle");
+      const photoSubtitle = document.getElementById("photoSubtitle");
+      const photoUrl = document.getElementById("photoUrl");
+      const photoFile = document.getElementById("photoFile");
+      const adminFormHeading = document.getElementById("adminFormHeading");
+      const savePhotoBtn = document.getElementById("savePhotoBtn");
+      const cancelEditBtn = document.getElementById("cancelEditBtn");
+
+      function resetAdminForm() {
+        adminPhotoForm.reset();
+        editPhotoId.value = "";
+        adminFormHeading.textContent = "Upload New Photo";
+        savePhotoBtn.textContent = "Publish to Gallery";
+        cancelEditBtn.style.display = "none";
+      }
+
+      cancelEditBtn.addEventListener("click", resetAdminForm);
+
+      adminPhotoForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = photoTitle.value.trim();
+        const subtitle = photoSubtitle.value.trim();
+        const urlInput = photoUrl.value.trim();
+        const file = photoFile.files[0];
+
+        const processSave = (finalImage) => {
+          const items = getGalleryItems();
+          const currentId = editPhotoId.value;
+
+          if (currentId) {
+            const idx = items.findIndex((i) => i.id === currentId);
+            if (idx !== -1) {
+              items[idx] = {
+                ...items[idx],
+                title,
+                subtitle,
+                image: finalImage || items[idx].image
+              };
+            }
+          } else {
+            if (!finalImage) {
+              alert("Please select an image file from your device or paste an image URL.");
+              return;
+            }
+            items.unshift({
+              id: Date.now().toString(),
+              title,
+              subtitle,
+              image: finalImage
+            });
+          }
+
+          if (saveGalleryItems(items)) {
+            resetAdminForm();
+          }
+        };
+
+        if (file) {
+          compressImageFile(file, (compressedDataUrl) => processSave(compressedDataUrl));
+        } else {
+          processSave(urlInput);
+        }
+      });
+
+      window.editPhoto = function (id) {
+        const items = getGalleryItems();
+        const item = items.find((i) => i.id === id);
+        if (!item) return;
+
+        editPhotoId.value = item.id;
+        photoTitle.value = item.title;
+        photoSubtitle.value = item.subtitle;
+        photoUrl.value = item.image.startsWith("data:") ? "" : item.image;
+        adminFormHeading.textContent = "Edit Photo";
+        savePhotoBtn.textContent = "Update Photo";
+        cancelEditBtn.style.display = "inline-block";
+        document.getElementById("adminSection").scrollIntoView({ behavior: "smooth" });
+      };
+
+      window.deletePhoto = function (id) {
+        if (!confirm("Delete this photo from gallery?")) return;
+        const updated = getGalleryItems().filter((i) => i.id !== id);
+        saveGalleryItems(updated);
+      };
+
+      document.getElementById("resetGalleryBtn").addEventListener("click", () => {
+        if (!confirm("Reset gallery back to default 6 photos?")) return;
+        saveGalleryItems(DEFAULT_GALLERY);
+        resetAdminForm();
+      });
+
+      // Booking Form Submit
+      document.getElementById("bookingForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const status = document.getElementById("bookingStatus");
+        status.textContent = "Thank you! Your booking inquiry has been sent. We will contact you shortly.";
+        e.target.reset();
+      });
+
+      // Auto-close sidebar on mobile link click
+      document.querySelectorAll(".nav_link").forEach((link) => {
+        link.addEventListener("click", () => {
+          document.getElementById("check").checked = false;
+        });
+      });
+
+      // --- CATEGORY ALBUM MODAL LOGIC ---
+      const categoryAlbums = {
+        "Wedding Moments": [
+          "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85",
+          "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=85",
+          "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1000&q=85"
+        ],
+        "Portrait Shoot": [
+          "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=85",
+          "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1000&q=85",
+          "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1000&q=85"
+        ],
+        "Pre-Wedding": [
+          "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=85",
+          "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1000&q=85"
+        ],
+        "Event Coverage": [
+          "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1000&q=85",
+          "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1000&q=85"
+        ],
+        "Photo Editing": [
+          "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1000&q=85",
+          "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1000&q=85"
+        ],
+        "Aesthetic Visuals": [
+          "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=1000&q=85",
+          "https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1000&q=85"
+        ]
+      };
+
+      function openAlbumModal(categoryName) {
+        const modal = document.getElementById("albumModal");
+        const title = document.getElementById("albumTitle");
+        const grid = document.getElementById("albumGrid");
+
+        title.textContent = categoryName;
+        grid.innerHTML = "";
+
+        const photos = categoryAlbums[categoryName] || [];
+        if (photos.length === 0) {
+          grid.innerHTML = "<p style='color:#ccc;'>Abhi is category mein photos add nahi hui hain.</p>";
+        } else {
+          photos.forEach((photoUrl, index) => {
+            const card = document.createElement("div");
+            card.className = "album_photo_card";
+            card.innerHTML = `
+              <img src="${photoUrl}" alt="${categoryName} ${index + 1}" />
+              <button class="btn_album_download" onclick="downloadPhoto('${photoUrl}', '${categoryName}_${index + 1}.jpg')">
+                <i class="fa-solid fa-download"></i> Download Photo
+              </button>
+            `;
+            grid.appendChild(card);
+          });
+        }
+
+        modal.style.display = "flex";
+      }
+
+      function closeAlbumModal() {
+        document.getElementById("albumModal").style.display = "none";
+      }
+
+      window.addEventListener("click", (e) => {
+        const modal = document.getElementById("albumModal");
+        if (e.target === modal) closeAlbumModal();
+      });
+
+      async function downloadPhoto(url, filename) {
+        try {
+          const response = await fetch(url);
+          const blob = await response.blob();
+          const link = document.createElement("a");
+          link.href = URL.createObjectURL(blob);
+          link.download = filename;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(link.href);
+        } catch (error) {
+          window.open(url, "_blank");
+        }
+      }
+
+      // Boot App
+      getUsers();
+      renderAdminList();
+      updateAuthUI();
+    </script>
   </body>
-  <script>
-  
 </html>
